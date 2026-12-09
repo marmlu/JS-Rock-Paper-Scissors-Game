@@ -11,8 +11,8 @@ const computerChoiceDisplay = document.createElement("p");
 const yourChoiceDisplay = document.createElement("p");
 const choiceDisplayContainer = document.createElement("div");
 choiceDisplayContainer.classList.add("choice-buttons");
-computerChoiceDisplay.classList.add("choice-btn");
-yourChoiceDisplay.classList.add("choice-btn");
+computerChoiceDisplay.classList.add("choice-display");
+yourChoiceDisplay.classList.add("choice-display");
 choiceDisplayContainer.appendChild(computerChoiceDisplay);
 choiceDisplayContainer.appendChild(yourChoiceDisplay);
 gameResult.appendChild(choiceDisplayContainer);
@@ -84,3 +84,12 @@ function getComputerChoice() {
   const computerChoice = moves[randomIndex];
   return computerChoice;
 }
+resetBtn.addEventListener("click", function () {
+  countPlayerScore = 0;
+  countComputerScore = 0;
+  computerChoiceDisplay.textContent = "";
+  yourChoiceDisplay.textContent = "";
+  playerScore.textContent = 0;
+  computerScore.textContent = 0;
+  resultMessage.textContent = "Make your move!";
+});
