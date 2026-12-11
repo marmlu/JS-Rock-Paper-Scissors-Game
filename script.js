@@ -25,61 +25,28 @@ choiceBtns.forEach(function (btn) {
     const dataChoice = btn.getAttribute("data-choice");
     const playerChoice = dataChoice;
     const computerChoice = getComputerChoice();
+    computerChoiceDisplay.textContent = computerChoice;
+    yourChoiceDisplay.textContent = btn.textContent;
+    if (
+      (playerChoice === "rock" && computerChoice === "scissors") ||
+      (playerChoice === "paper" && computerChoice === "rock") ||
+      (playerChoice === "scissors" && computerChoice === "paper")
+    ) {
+      countPlayerScore++;
+      playerScore.textContent = countPlayerScore;
 
-    if (playerChoice === "rock") {
-      if (computerChoice === "scissors") {
-        countPlayerScore++;
-        playerScore.textContent = countPlayerScore;
-        computerChoiceDisplay.textContent = "✌️ Scissors";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "You won!";
-      } else if (computerChoice === "paper") {
-        countComputerScore++;
-        computerScore.textContent = countComputerScore;
-        computerChoiceDisplay.textContent = "✋ Paper";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "Computer won!";
-      } else if (computerChoice === "rock") {
-        computerChoiceDisplay.textContent = "✊ Rock";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "It's a draw!";
-      }
-    } else if (playerChoice === "paper") {
-      if (computerChoice === "scissors") {
-        countComputerScore++;
-        computerScore.textContent = countComputerScore;
-        computerChoiceDisplay.textContent = "✌️ Scissors";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "Computer won!";
-      } else if (computerChoice === "rock") {
-        countPlayerScore++;
-        playerScore.textContent = countPlayerScore;
-        computerChoiceDisplay.textContent = "✊ Rock";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "You won!";
-      } else if (computerChoice === "paper") {
-        computerChoiceDisplay.textContent = "✋ Paper";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "It's a draw!";
-      }
-    } else if (playerChoice === "scissors") {
-      if (computerChoice === "paper") {
-        countPlayerScore++;
-        playerScore.textContent = countPlayerScore;
-        computerChoiceDisplay.textContent = "✋ Paper";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "You won!";
-      } else if (computerChoice === "rock") {
-        countComputerScore++;
-        computerScore.textContent = countComputerScore;
-        computerChoiceDisplay.textContent = "✊ Rock";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "Computer won!";
-      } else if (computerChoice === "scissors") {
-        computerChoiceDisplay.textContent = "✌️ Scissors";
-        yourChoiceDisplay.textContent = btn.textContent;
-        resultMessage.textContent = "It's a draw!";
-      }
+      resultMessage.textContent = "You won!";
+    } else if (
+      (computerChoice === "rock" && playerChoice === "scissors") ||
+      (computerChoice === "paper" && playerChoice === "rock") ||
+      (computerChoice === "scissors" && playerChoice === "paper")
+    ) {
+      countComputerScore++;
+      computerScore.textContent = countComputerScore;
+
+      resultMessage.textContent = "Computer won!";
+    } else if (playerChoice === computerChoice) {
+      resultMessage.textContent = "It's a draw!";
     }
     if (countPlayerScore === 5) {
       gameOver = true;
