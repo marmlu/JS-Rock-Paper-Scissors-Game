@@ -7,6 +7,7 @@ const resetBtn = document.getElementById("reset-btn");
 const moves = ["rock", "paper", "scissors"];
 let countPlayerScore = 0;
 let countComputerScore = 0;
+let gameOver = false;
 const computerChoiceDisplay = document.createElement("p");
 const yourChoiceDisplay = document.createElement("p");
 const choiceDisplayContainer = document.createElement("div");
@@ -18,9 +19,13 @@ choiceDisplayContainer.appendChild(yourChoiceDisplay);
 gameResult.appendChild(choiceDisplayContainer);
 choiceBtns.forEach(function (btn) {
   btn.addEventListener("click", function () {
+    if (gameOver === true) {
+      return;
+    }
     const dataChoice = btn.getAttribute("data-choice");
     const playerChoice = dataChoice;
     const computerChoice = getComputerChoice();
+
     if (playerChoice === "rock") {
       if (computerChoice === "scissors") {
         countPlayerScore++;
@@ -76,6 +81,21 @@ choiceBtns.forEach(function (btn) {
         resultMessage.textContent = "It's a draw!";
       }
     }
+    if (countPlayerScore === 5) {
+      gameOver = true;
+      btn.disabled = true;
+      choiceBtns.forEach(function (btn) {
+        btn.disabled = true;
+      });
+      resultMessage.textContent = "Game Over! You won!";
+    } else if (countComputerScore === 5) {
+      gameOver = true;
+      btn.disabled = true;
+      choiceBtns.forEach(function (btn) {
+        btn.disabled = true;
+      });
+      resultMessage.textContent = "Game Over! Computer won!";
+    }
   });
 });
 
@@ -85,6 +105,11 @@ function getComputerChoice() {
   return computerChoice;
 }
 resetBtn.addEventListener("click", function () {
+  gameOver = false;
+
+  choiceBtns.forEach(function (btn) {
+    btn.disabled = false;
+  });
   countPlayerScore = 0;
   countComputerScore = 0;
   computerChoiceDisplay.textContent = "";
