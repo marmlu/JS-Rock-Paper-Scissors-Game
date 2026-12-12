@@ -29,13 +29,12 @@ choiceBtns.forEach(function (btn) {
     const roundResult = getRoundResult(playerChoice, computerChoice);
     switch (roundResult) {
       case "win":
-        countPlayerScore++;
-        playerScore.textContent = countPlayerScore;
+        countPlayerScore = updateScore(countPlayerScore, playerScore);
+
         resultMessage.textContent = "You won!";
         break;
       case "lose":
-        countComputerScore++;
-        computerScore.textContent = countComputerScore;
+        countComputerScore = updateScore(countComputerScore, computerScore);
         resultMessage.textContent = "Computer won!";
         break;
       case "draw":
@@ -98,4 +97,9 @@ function getRoundResult(pC, cC) {
   } else {
     return "draw";
   }
+}
+function updateScore(currentScore, htmlScore) {
+  currentScore++;
+  htmlScore.textContent = currentScore;
+  return currentScore;
 }
