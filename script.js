@@ -19,7 +19,7 @@ choiceDisplayContainer.appendChild(yourChoiceDisplay);
 gameResult.appendChild(choiceDisplayContainer);
 choiceBtns.forEach(function (btn) {
   btn.addEventListener("click", function () {
-    if (gameOver === true) {
+    if (gameOver) {
       return;
     }
     const playerChoice = btn.dataset.choice;
@@ -61,10 +61,7 @@ function getComputerChoice() {
 }
 resetBtn.addEventListener("click", function () {
   gameOver = false;
-
-  choiceBtns.forEach(function (btn) {
-    btn.disabled = false;
-  });
+  setButtonsDisabled(gameOver);
   countPlayerScore = 0;
   countComputerScore = 0;
   computerChoiceDisplay.textContent = "";
@@ -77,9 +74,7 @@ function endGame(resultMess) {
   resultMessage.textContent = resultMess;
   gameOver = true;
 
-  choiceBtns.forEach(function (btn) {
-    btn.disabled = true;
-  });
+  setButtonsDisabled(gameOver);
 }
 function getRoundResult(pC, cC) {
   if (
@@ -102,4 +97,9 @@ function updateScore(currentScore, htmlScore) {
   currentScore++;
   htmlScore.textContent = currentScore;
   return currentScore;
+}
+function setButtonsDisabled(booleanOfGame) {
+  choiceBtns.forEach(function (btn) {
+    btn.disabled = booleanOfGame;
+  });
 }
