@@ -22,8 +22,7 @@ choiceBtns.forEach(function (btn) {
     if (gameOver === true) {
       return;
     }
-    const dataChoice = btn.getAttribute("data-choice");
-    const playerChoice = dataChoice;
+    const playerChoice = btn.dataset.choice;
     const computerChoice = getComputerChoice();
     computerChoiceDisplay.textContent = computerChoice;
     yourChoiceDisplay.textContent = btn.textContent;
