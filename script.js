@@ -28,17 +28,24 @@ choiceBtns.forEach(function (btn) {
     computerChoiceDisplay.textContent = computerChoice;
     yourChoiceDisplay.textContent = btn.textContent;
     const roundResult = getRoundResult(playerChoice, computerChoice);
-    if (roundResult === "win") {
-      countPlayerScore++;
-      playerScore.textContent = countPlayerScore;
-      resultMessage.textContent = "You won!";
-    } else if (roundResult === "lose") {
-      countComputerScore++;
-      computerScore.textContent = countComputerScore;
-      resultMessage.textContent = "Computer won!";
-    } else {
-      resultMessage.textContent = "Its's a draw!";
+    switch (roundResult) {
+      case "win":
+        countPlayerScore++;
+        playerScore.textContent = countPlayerScore;
+        resultMessage.textContent = "You won!";
+        break;
+      case "lose":
+        countComputerScore++;
+        computerScore.textContent = countComputerScore;
+        resultMessage.textContent = "Computer won!";
+        break;
+      case "draw":
+        resultMessage.textContent = "It's a draw!";
+        break;
+      default:
+        resultMessage.textContent = "Wait, something is going on";
     }
+
     if (countPlayerScore === 5) {
       const youWonMessage = "Game Over! You won!";
       endGame(youWonMessage);
