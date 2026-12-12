@@ -27,26 +27,17 @@ choiceBtns.forEach(function (btn) {
     const computerChoice = getComputerChoice();
     computerChoiceDisplay.textContent = computerChoice;
     yourChoiceDisplay.textContent = btn.textContent;
-    if (
-      (playerChoice === "rock" && computerChoice === "scissors") ||
-      (playerChoice === "paper" && computerChoice === "rock") ||
-      (playerChoice === "scissors" && computerChoice === "paper")
-    ) {
+    const roundResult = getRoundResult(playerChoice, computerChoice);
+    if (roundResult === "win") {
       countPlayerScore++;
       playerScore.textContent = countPlayerScore;
-
       resultMessage.textContent = "You won!";
-    } else if (
-      (computerChoice === "rock" && playerChoice === "scissors") ||
-      (computerChoice === "paper" && playerChoice === "rock") ||
-      (computerChoice === "scissors" && playerChoice === "paper")
-    ) {
+    } else if (roundResult === "lose") {
       countComputerScore++;
       computerScore.textContent = countComputerScore;
-
       resultMessage.textContent = "Computer won!";
-    } else if (playerChoice === computerChoice) {
-      resultMessage.textContent = "It's a draw!";
+    } else {
+      resultMessage.textContent = "Its's a draw!";
     }
     if (countPlayerScore === 5) {
       const youWonMessage = "Game Over! You won!";
@@ -84,4 +75,21 @@ function endGame(resultMess) {
   choiceBtns.forEach(function (btn) {
     btn.disabled = true;
   });
+}
+function getRoundResult(pC, cC) {
+  if (
+    (pC === "rock" && cC === "scissors") ||
+    (pC === "paper" && cC === "rock") ||
+    (pC === "scissors" && cC === "paper")
+  ) {
+    return "win";
+  } else if (
+    (cC === "rock" && pC === "scissors") ||
+    (cC === "paper" && pC === "rock") ||
+    (cC === "scissors" && pC === "paper")
+  ) {
+    return "lose";
+  } else {
+    return "draw";
+  }
 }
