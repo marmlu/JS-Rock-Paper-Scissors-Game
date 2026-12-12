@@ -49,19 +49,11 @@ choiceBtns.forEach(function (btn) {
       resultMessage.textContent = "It's a draw!";
     }
     if (countPlayerScore === 5) {
-      gameOver = true;
-      btn.disabled = true;
-      choiceBtns.forEach(function (btn) {
-        btn.disabled = true;
-      });
-      resultMessage.textContent = "Game Over! You won!";
+      const youWonMessage = "Game Over! You won!";
+      endGame(youWonMessage);
     } else if (countComputerScore === 5) {
-      gameOver = true;
-      btn.disabled = true;
-      choiceBtns.forEach(function (btn) {
-        btn.disabled = true;
-      });
-      resultMessage.textContent = "Game Over! Computer won!";
+      const computerWonMessage = "Game Over! Computer won!";
+      endGame(computerWonMessage);
     }
   });
 });
@@ -85,3 +77,11 @@ resetBtn.addEventListener("click", function () {
   computerScore.textContent = 0;
   resultMessage.textContent = "Make your move!";
 });
+function endGame(resultMess) {
+  resultMessage.textContent = resultMess;
+  gameOver = true;
+
+  choiceBtns.forEach(function (btn) {
+    btn.disabled = true;
+  });
+}
