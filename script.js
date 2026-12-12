@@ -24,8 +24,8 @@ choiceBtns.forEach(function (btn) {
     }
     const playerChoice = btn.dataset.choice;
     const computerChoice = getComputerChoice();
-    computerChoiceDisplay.textContent = computerChoice;
-    yourChoiceDisplay.textContent = btn.textContent;
+    computerChoiceDisplay.textContent = `Computer chose: ${computerChoice}`;
+    yourChoiceDisplay.textContent = `You chose: ${btn.textContent}`;
     const roundResult = getRoundResult(playerChoice, computerChoice);
     switch (roundResult) {
       case "win":
@@ -44,36 +44,17 @@ choiceBtns.forEach(function (btn) {
         resultMessage.textContent = "Wait, something is going on";
     }
 
-    if (countPlayerScore === 5) {
-      const youWonMessage = "Game Over! You won!";
-      endGame(youWonMessage);
-    } else if (countComputerScore === 5) {
-      const computerWonMessage = "Game Over! Computer won!";
-      endGame(computerWonMessage);
-    }
+    checkGameOver();
   });
 });
 
 function getComputerChoice() {
-  const randomIndex = Math.floor(Math.random() * moves.length);
-  const computerChoice = moves[randomIndex];
-  return computerChoice;
+  return moves[Math.floor(Math.random() * moves.length)];
 }
-resetBtn.addEventListener("click", function () {
-  gameOver = false;
-  setButtonsDisabled(gameOver);
-  countPlayerScore = 0;
-  countComputerScore = 0;
-  computerChoiceDisplay.textContent = "";
-  yourChoiceDisplay.textContent = "";
-  playerScore.textContent = 0;
-  computerScore.textContent = 0;
-  resultMessage.textContent = "Make your move!";
-});
+resetBtn.addEventListener("click", resetGame);
 function endGame(resultMess) {
   resultMessage.textContent = resultMess;
   gameOver = true;
-
   setButtonsDisabled(gameOver);
 }
 function getRoundResult(pC, cC) {
@@ -102,4 +83,24 @@ function setButtonsDisabled(booleanOfGame) {
   choiceBtns.forEach(function (btn) {
     btn.disabled = booleanOfGame;
   });
+}
+function checkGameOver() {
+  if (countPlayerScore === 5) {
+    const youWonMessage = "Game Over! You won!";
+    endGame(youWonMessage);
+  } else if (countComputerScore === 5) {
+    const computerWonMessage = "Game Over! Computer won!";
+    endGame(computerWonMessage);
+  }
+}
+function resetGame() {
+  gameOver = false;
+  setButtonsDisabled(gameOver);
+  countPlayerScore = 0;
+  countComputerScore = 0;
+  computerChoiceDisplay.textContent = "";
+  yourChoiceDisplay.textContent = "";
+  playerScore.textContent = 0;
+  computerScore.textContent = 0;
+  resultMessage.textContent = "Make your move!";
 }
